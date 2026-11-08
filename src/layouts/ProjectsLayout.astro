@@ -1,0 +1,390 @@
+---
+interface Stage {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  number?: string;
+  code?: string;
+  status?: string;
+  goal?: string;
+  tasks?: string[];
+  stages?: Stage[];
+  specs?: {
+  label: string;
+  value: string;
+}[];
+}
+
+const {
+  title,
+  description,
+  number = "PROJECT",
+  code = "",
+  status = "В разработке",
+  goal = "",
+  tasks = [],
+  stages = [],
+  specs = []
+} = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title} — КБ 17.45–29.00</title>
+<meta name="description" content={description} />
+<link rel="icon" type="image/jpeg" href="/kb_emblem.jpg" />
+</head>
+<body>
+<header class="header">
+<a class="brand" href="/">
+<img src="/kb_emblem.jpg" alt="КБ 17.45–29.00" />
+<span>КБ 17.45–29.00</span>
+</a>
+<nav class="navigation">
+<a href="/">Главная</a>
+<a href="/#directions">Направления</a>
+<a href="/#projects">Проекты</a>
+<a href="/#contacts">Контакты</a>
+</nav>
+</header>
+<main>
+<section class="project-heading">
+<a class="back-link" href="/#projects">
+← Все проекты
+</a>
+<div class="project-meta">
+<span class="project-number">{number}</span>
+<span class="project-status">{status}</span>
+</div>
+<h1>{title}</h1>
+<p class="project-description">
+{description}
+</p>
+<div class="heading-line"></div>
+</section>
+<article class="project-content">
+    {specs.length > 0 && (
+  <section>
+    <h2>Технические характеристики</h2>
+    <div class="specs-grid">
+      {specs.map((spec) => (
+        <div class="spec-item">
+          <span>{spec.label}</span>
+          <strong>{spec.value}</strong>
+        </div>
+      ))}
+    </div>
+    <p class="specs-note">
+      Значения приведены для проектной конфигурации и могут изменяться
+      в процессе разработки.
+    </p>
+  </section>
+)}
+  <slot />
+
+  {goal && (
+    <section>
+      <h2>Цель проекта</h2>
+      <p>{goal}</p>
+    </section>
+  )}
+
+  {tasks.length > 0 && (
+    <section>
+      <h2>Основные задачи</h2>
+      <ul>
+        {tasks.map((task) => <li>{task}</li>)}
+      </ul>
+    </section>
+  )}
+
+  {stages.length > 0 && (
+    <section>
+      <h2>Этапы разработки</h2>
+      <div class="stages">
+        {stages.map((stage, index) => (
+          <div class="stage">
+            <span>ЭТАП 0{index + 1}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</article>
+</main>
+<footer class="footer">
+<span>КБ 17.45–29.00</span>
+<span>Инженерные разработки и технологии</span>
+</footer>
+</body>
+</html>
+<style>
+:global(*) {
+box-sizing: border-box;
+}
+:global(html) {
+scroll-behavior: smooth;
+}
+:global(body) {
+margin: 0;
+background: #0b0e13;
+color: #e8edf5;
+font-family: Arial, Helvetica, sans-serif;
+line-height: 1.6;
+}
+.header {
+width: 100%;
+min-height: 76px;
+padding: 14px 7%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 30px;
+border-bottom: 1px solid #252c37;
+background: #0e1219;
+}
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+color: #e8edf5;
+text-decoration: none;
+font-size: 15px;
+font-weight: 700;
+letter-spacing: 0.04em;
+}
+.brand img {
+width: 42px;
+height: 42px;
+object-fit: contain;
+}
+.navigation {
+display: flex;
+align-items: center;
+gap: 28px;
+}
+.navigation a {
+color: #9ba7b8;
+text-decoration: none;
+font-size: 13px;
+transition: color 0.2s ease;
+}
+.navigation a:hover {
+color: #65a9ff;
+}
+main {
+width: min(1100px, 86%);
+margin: 0 auto;
+min-height: calc(100vh - 160px);
+}
+.project-heading {
+padding: 65px 0 45px;
+}
+.back-link {
+display: inline-block;
+margin-bottom: 42px;
+color: #7daee8;
+text-decoration: none;
+font-size: 13px;
+}
+.back-link:hover {
+color: #b4d5ff;
+}
+.project-meta {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 20px;
+}
+.project-number {
+color: #6daeff;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.12em;
+}
+.project-status {
+padding: 4px 10px;
+border: 1px solid #34465c;
+border-radius: 3px;
+color: #9baec5;
+font-size: 11px;
+}
+h1 {
+max-width: 850px;
+margin: 0;
+color: #f1f5fa;
+font-size: clamp(32px, 5vw, 54px);
+font-weight: 600;
+line-height: 1.15;
+letter-spacing: -0.035em;
+}
+.project-description {
+max-width: 720px;
+margin-top: 22px;
+color: #a2adbd;
+font-size: 17px;
+line-height: 1.7;
+}
+.heading-line {
+width: 100%;
+height: 1px;
+margin-top: 42px;
+background: linear-gradient(
+90deg,
+#477eb8,
+#28313e 55%,
+transparent
+);
+}
+.project-content {
+padding: 10px 0 90px;
+color: #c5ceda;
+}
+.project-content :global(h2) {
+margin: 42px 0 18px;
+color: #edf2f8;
+font-size: 25px;
+font-weight: 600;
+}
+.project-content :global(h3) {
+margin: 30px 0 12px;
+color: #dce6f2;
+font-size: 19px;
+font-weight: 600;
+}
+.project-content :global(p) {
+max-width: 850px;
+margin: 0 0 18px;
+color: #aeb9c8;
+font-size: 15px;
+line-height: 1.8;
+}
+.project-content :global(ul),
+.project-content :global(ol) {
+max-width: 850px;
+padding-left: 22px;
+color: #aeb9c8;
+}
+.project-content :global(li) {
+margin-bottom: 10px;
+padding-left: 5px;
+}
+.project-content :global(a) {
+color: #78b5ff;
+}
+.footer {
+min-height: 80px;
+padding: 20px 7%;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 20px;
+border-top: 1px solid #252c37;
+color: #697587;
+font-size: 12px;
+}
+@media (max-width: 700px) {
+.header {
+align-items: flex-start;
+flex-direction: column;
+gap: 16px;
+}
+.navigation {
+flex-wrap: wrap;
+gap: 12px 20px;
+}
+main {
+width: 88%;
+}
+.project-heading {
+padding-top: 40px;
+}
+.back-link {
+margin-bottom: 30px;
+}
+.project-description {
+font-size: 15px;
+}
+.footer {
+align-items: flex-start;
+flex-direction: column;
+gap: 5px;
+}
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.stage {
+  padding: 22px;
+  border: 1px solid #283443;
+  background: #101722;
+  border-radius: 4px;
+}
+
+.stage span {
+  color: #6daeff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.stage h3 {
+  margin-top: 12px !important;
+}
+
+@media(max-width: 700px) {
+  .stages {
+    grid-template-columns: 1fr;
+  }
+}
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 18px 20px;
+  background: #101722;
+  border: 1px solid #283443;
+  border-radius: 4px;
+}
+
+.spec-item span {
+  color: #8291a5;
+  font-size: 12px;
+}
+
+.spec-item strong {
+  color: #e8edf5;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.specs-note {
+  margin-top: 18px !important;
+  color: #77869a !important;
+  font-size: 12px !important;
+}
+
+max-width: 700px {
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
